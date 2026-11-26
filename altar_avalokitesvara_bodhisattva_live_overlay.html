@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Altar Avalokitesvara Bodhisattva - TikTok LIVE Overlay</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Plus Jakarta Sans & Noto Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --gold-light: #fde68a;
+            --gold-main: #f59e0b;
+            --gold-deep: #b45309;
+            --maroon-dark: #1c0808;
+            --maroon-mid: #3a0f0f;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f0707;
+            color: #fef3c7;
+            overflow-x: hidden;
+        }
+
+        .font-sacred {
+            font-family: 'Cinzel', 'Noto Serif', serif;
+        }
+
+        .font-serif-soft {
+            font-family: 'Noto Serif', serif;
+        }
+
+        /* 9:16 Live Stage Container */
+        .live-stage {
+            aspect-ratio: 9 / 16;
+            max-height: 94vh;
+            width: auto;
+            max-width: 100%;
+            background: radial-gradient(circle at 50% 24%, #5c1916 0%, #2d0b0a 48%, #140505 100%);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(245, 158, 11, 0.25);
+        }
+
+        /* Clean Overlay Mode (Fullscreen / OBS Browser Source) */
+        body.clean-mode {
+            background: #140505;
+            padding: 0 !important;
+        }
+        body.clean-mode .control-panel {
+            display: none !important;
+        }
+        body.clean-mode .stage-wrapper {
+            padding: 0 !important;
+            width: 100vw;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+        body.clean-mode .live-stage {
+            max-height: 100vh;
+            height: 100vh;
+            border-radius: 0 !important;
+            box-shadow: none;
+        }
+
+        /* Sacred Halo Glow Pulse */
+        @keyframes haloPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.78;
+                filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.45));
+            }
+            50% {
+                transform: scale(1.04);
+                opacity: 0.98;
+                filter: drop-shadow(0 0 32px rgba(251, 191, 36, 0.75));
+            }
+        }
+        .animate-halo {
+            transform-origin: center;
+            animation: haloPulse 6s ease-in-out infinite;
+        }
+
+        /* Gentle Floating Bodhisattva Aura */
+        @keyframes sacredFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-sacred-float {
+            animation: sacredFloat 5.5s ease-in-out infinite;
+        }
+
+        /* Candle Flame Flicker */
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+            25% { transform: scale(1.06, 0.96) rotate(1.5deg); opacity: 1; }
+            50% { transform: scale(0.95, 1.05) rotate(-1.5deg); opacity: 0.88; }
+            75% { transform: scale(1.03, 0.98) rotate(1deg); opacity: 0.96; }
+        }
+        .candle-flame {
+            transform-origin: bottom center;
+            animation: flameFlicker 2.4s ease-in-out infinite;
+        }
+
+        /* Incense Smoke Rising */
+        @keyframes smokeRise1 {
+            0% { transform: translateY(0) translateX(0) scaleX(1); opacity: 0; }
+            20% { opacity: 0.55; }
+            50% { transform: translateY(-28px) translateX(5px) scaleX(1.15); opacity: 0.4; }
+            85% { opacity: 0.15; }
+            100% { transform: translateY(-58px) translateX(-4px) scaleX(1.3); opacity: 0; }
+        }
+        @keyframes smokeRise2 {
+            0% { transform: translateY(0) translateX(0) scaleX(1); opacity: 0; }
+            25% { opacity: 0.45; }
+            60% { transform: translateY(-34px) translateX(-6px) scaleX(1.2); opacity: 0.3; }
+            100% { transform: translateY(-65px) translateX(5px) scaleX(1.35); opacity: 0; }
+        }
+        .smoke-strand-1 {
+            animation: smokeRise1 5.5s ease-in-out infinite;
+        }
+        .smoke-strand-2 {
+            animation: smokeRise2 6.8s ease-in-out infinite 1.8s;
+        }
+
+        /* Devotee Entrance & Sitting Animation */
+        @keyframes devoteeSitIn {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.86);
+            }
+            65% {
+                opacity: 1;
+                transform: translateY(-2px) scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .devotee-enter {
+            animation: devoteeSitIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Subtle Breathing / Bowing Sway while seated */
+        @keyframes gentleMeditation {
+            0%, 100% { transform: translateY(0) scaleY(1); }
+            50% { transform: translateY(-1.5px) scaleY(1.015); }
+        }
+        .devotee-seated {
+            animation: gentleMeditation 4.5s ease-in-out infinite;
+        }
+
+        /* Prayer Bubble Fade In & Out */
+        @keyframes prayerFloat {
+            0% { opacity: 0; transform: translate(-50%, 6px) scale(0.92); }
+            12% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+            82% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -12px) scale(0.95); }
+        }
+        .prayer-bubble-anim {
+            animation: prayerFloat 7.5s ease-in-out forwards;
+        }
+
+        /* Lantern Gentle Sway */
+        @keyframes lanternSway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+        .lantern-sway {
+            transform-origin: top center;
+            animation: lanternSway 5s ease-in-out infinite;
+        }
+
+        /* Floating Golden Dust Particles */
+        @keyframes dustFloat {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.2; }
+            50% { transform: translateY(-16px) translateX(6px); opacity: 0.7; }
+        }
+        .gold-dust {
+            animation: dustFloat 6s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar for Control Panel */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(28, 8, 8, 0.5); }
+        ::-webkit-scrollbar-thumb { background: rgba(245, 158, 11, 0.35); border-radius: 999px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row items-center justify-center p-2 sm:p-4 gap-5 select-none">
+
+    <!-- Floating Restore Control Button (Visible only in Clean Mode) -->
+    <button id="btn-exit-clean" title="Tampilkan Panel Kontrol"
+        class="fixed top-3 right-3 z-50 hidden bg-amber-950/80 hover:bg-amber-900 text-amber-200 border border-amber-500/40 px-3 py-1.5 rounded-full text-xs font-medium backdrop-blur-md shadow-lg items-center gap-1.5 transition-all cursor-pointer">
+        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+        <span>Panel Kontrol</span>
+    </button>
+
+    <!-- LEFT / CENTER: 9:16 VERTICAL LIVE STAGE -->
+    <div class="stage-wrapper flex items-center justify-center flex-shrink-0">
+        <main id="live-stage" class="live-stage relative rounded-3xl overflow-hidden flex flex-col justify-between border border-amber-500/30">
+            
+            <!-- Decorative Traditional Lattice & Lanterns Top Layer -->
+            <div class="absolute inset-0 pointer-events-none z-0">
+                <!-- Warm Temple Pillar Frames -->
+                <div class="absolute inset-y-0 left-0 w-3.5 bg-gradient-to-r from-[#240707] via-[#451210] to-transparent border-r border-amber-500/15"></div>
+                <div class="absolute inset-y-0 right-0 w-3.5 bg-gradient-to-l from-[#240707] via-[#451210] to-transparent border-l border-amber-500/15"></div>
+
+                <!-- Subtle Golden Dust Particles -->
+                <div class="gold-dust absolute top-[18%] left-[22%] w-1 h-1 rounded-full bg-amber-200"></div>
+                <div class="gold-dust absolute top-[26%] right-[20%] w-1.5 h-1.5 rounded-full bg-amber-300/80" style="animation-delay: 1.5s;"></div>
+                <div class="gold-dust absolute top-[35%] left-[16%] w-1 h-1 rounded-full bg-yellow-200" style="animation-delay: 3s;"></div>
+                <div class="gold-dust absolute top-[15%] right-[28%] w-1 h-1 rounded-full bg-amber-200" style="animation-delay: 2.2s;"></div>
+
+                <!-- Left & Right Hanging Temple Lanterns -->
+                <div class="lantern-sway absolute top-0 left-5 flex flex-col items-center opacity-90">
+                    <div class="w-0.5 h-5 bg-amber-400/60"></div>
+                    <div class="w-7 h-9 rounded-full bg-gradient-to-b from-red-600 via-red-700 to-amber-900 border border-amber-400/60 shadow-[0_0_15px_rgba(239,68,68,0.55)] flex items-center justify-center">
+                        <div class="w-3.5 h-5 rounded-full bg-amber-300/35 blur-[1px]"></div>
+                    </div>
+                    <div class="w-3 h-1 bg-amber-500/80 rounded-b"></div>
+                    <div class="w-0.5 h-3 bg-amber-400/60"></div>
+                </div>
+
+                <div class="lantern-sway absolute top-0 right-5 flex flex-col items-center opacity-90" style="animation-delay: 1.4s;">
+                    <div class="w-0.5 h-5 bg-amber-400/60"></div>
+                    <div class="w-7 h-9 rounded-full bg-gradient-to-b from-red-600 via-red-700 to-amber-900 border border-amber-400/60 shadow-[0_0_15px_rgba(239,68,68,0.55)] flex items-center justify-center">
+                        <div class="w-3.5 h-5 rounded-full bg-amber-300/35 blur-[1px]"></div>
+                    </div>
+                    <div class="w-3 h-1 bg-amber-500/80 rounded-b"></div>
+                    <div class="w-0.5 h-3 bg-amber-400/60"></div>
+                </div>
+            </div>
+
+            <!-- TOP HEADER: Sacred Title & Live Attendance Counter -->
+            <header class="relative z-20 pt-4 px-5 text-center">
+                <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-amber-950/75 border border-amber-400/35 text-[10px] tracking-[0.18em] uppercase text-amber-200/90 shadow-sm mb-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="display-subtitle">Doa Bersama & Pelimpahan Jasa</span>
+                </div>
+                <h1 id="display-title" class="font-sacred text-base sm:text-lg font-bold text-amber-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] leading-snug tracking-wide">
+                    Namo Avalokitesvara Bodhisattva
+                </h1>
+                <div class="mt-1 flex items-center justify-center gap-2 text-[11px] text-amber-200/75">
+                    <span class="bg-black/35 px-2.5 py-0.5 rounded-full border border-amber-500/20">
+                        Umat Hadir: <strong id="seated-count" class="text-amber-300">0</strong> / 12
+                    </span>
+                </div>
+            </header>
+
+            <!-- UPPER-MIDDLE: ALTAR & AVALOKITESVARA BODHISATTVA ILLUSTRATION -->
+            <section class="relative z-10 flex flex-col items-center justify-center -mt-1 px-3">
+                <div class="w-full max-w-[330px]">
+                    <svg viewBox="0 0 360 265" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Radiant Halo Gradients -->
+                            <radialGradient id="haloOuter" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85"/>
+                                <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.38"/>
+                                <stop offset="78%" stop-color="#b45309" stop-opacity="0.12"/>
+                                <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+                            </radialGradient>
+                            <radialGradient id="haloInner" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95"/>
+                                <stop offset="65%" stop-color="#fde047" stop-opacity="0.55"/>
+                                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                            </radialGradient>
+                            <!-- Robe & Lotus Gradients -->
+                            <linearGradient id="robeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="55%" stop-color="#fef3c7"/>
+                                <stop offset="100%" stop-color="#fde68a"/>
+                            </linearGradient>
+                            <linearGradient id="lotusPink" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#fbcfe8"/>
+                                <stop offset="55%" stop-color="#f472b6"/>
+                                <stop offset="100%" stop-color="#be185d"/>
+                            </linearGradient>
+                            <linearGradient id="woodAltar" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#78350f"/>
+                                <stop offset="50%" stop-color="#451a03"/>
+                                <stop offset="100%" stop-color="#270e02"/>
+                            </linearGradient>
+                            <linearGradient id="goldBronze" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde68a"/>
+                                <stop offset="50%" stop-color="#d97706"/>
+                                <stop offset="100%" stop-color="#92400e"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Aura & Mandorla Halo Behind Bodhisattva -->
+                        <g class="animate-halo">
+                            <circle cx="180" cy="95" r="88" fill="url(#haloOuter)"/>
+                            <circle cx="180" cy="95" r="56" fill="url(#haloInner)"/>
+                            <circle cx="180" cy="95" r="52" fill="none" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.75"/>
+                            <circle cx="180" cy="95" r="44" fill="none" stroke="#fcd34d" stroke-width="0.8" opacity="0.6"/>
+                        </g>
+
+                        <!-- Avalokitesvara Bodhisattva (Kwan Im) Stylized Sacred Figure -->
+                        <g class="animate-sacred-float">
+                            <!-- Flowing Heavenly Scarf / Silk Ribbon -->
+                            <path d="M132 108 C112 120, 108 145, 122 158 C130 164, 138 155, 134 144" fill="none" stroke="#fef3c7" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+                            <path d="M228 108 C248 120, 252 145, 238 158 C230 164, 222 155, 226 144" fill="none" stroke="#fef3c7" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+
+                            <!-- White Veil / Crown Shawl -->
+                            <path d="M156 66 C154 44, 206 44, 204 66 C208 86, 214 108, 222 124 L138 124 C146 108, 152 86, 156 66 Z" fill="url(#robeGrad)" stroke="#f59e0b" stroke-width="0.9"/>
+
+                            <!-- Crown / Amitabha Tiara -->
+                            <path d="M167 54 L180 41 L193 54 Z" fill="url(#goldBronze)" stroke="#fef08a" stroke-width="0.8"/>
+                            <circle cx="180" cy="49" r="3" fill="#ef4444"/>
+
+                            <!-- Serene Face -->
+                            <ellipse cx="180" cy="68" rx="13" ry="15.5" fill="#ffedd5" stroke="#eab308" stroke-width="0.6"/>
+                            <!-- Urna (Forehead Dot) -->
+                            <circle cx="180" cy="61" r="1.2" fill="#dc2626"/>
+                            <!-- Compassionate Half-Closed Eyes -->
+                            <path d="M172 67 Q175 69.5 178 67" fill="none" stroke="#78350f" stroke-width="1.2" stroke-linecap="round"/>
+                            <path d="M182 67 Q185 69.5 188 67" fill="none" stroke="#78350f" stroke-width="1.2" stroke-linecap="round"/>
+                            <!-- Gentle Smile -->
+                            <path d="M177 75 Q180 77.5 183 75" fill="none" stroke="#b45309" stroke-width="1.1" stroke-linecap="round"/>
+
+                            <!-- Flowing White Robes (Seated Meditation Posture) -->
+                            <path d="M148 112 C152 94, 165 86, 180 86 C195 86, 208 94, 212 112 L228 152 C202 162, 158 162, 132 152 Z" fill="url(#robeGrad)" stroke="#d97706" stroke-width="1"/>
+                            <!-- Inner Gold Sash -->
+                            <path d="M166 90 L180 112 L194 90" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+
+                            <!-- Mudra Hands & Pure Vase (Kalasha / Willow Branch) -->
+                            <ellipse cx="180" cy="126" rx="11" ry="7" fill="#ffedd5" stroke="#d97706" stroke-width="0.8"/>
+                            <!-- Jade Vase of Sweet Dew -->
+                            <path d="M176 115 C176 110, 184 110, 184 115 L186 123 C186 126, 174 126, 174 123 Z" fill="#a7f3d0" stroke="#059669" stroke-width="0.8"/>
+                            <!-- Delicate Willow Sprig -->
+                            <path d="M180 111 Q186 102 192 98" fill="none" stroke="#34d399" stroke-width="1.3" stroke-linecap="round"/>
+
+                            <!-- Sacred Lotus Throne -->
+                            <g transform="translate(180, 156)">
+                                <!-- Back Petals -->
+                                <path d="M-44 0 C-48 -14, -28 -18, -20 -4 C-14 -20, 14 -20, 20 -4 C28 -18, 48 -14, 44 0 Z" fill="#f9a8d4" stroke="#be185d" stroke-width="0.7"/>
+                                <!-- Front Petals -->
+                                <path d="M-52 3 C-44 -10, -26 -8, -18 4 C-10 -12, 10 -12, 18 4 C26 -8, 44 -10, 52 3 C36 14, -36 14, -52 3 Z" fill="url(#lotusPink)" stroke="#9d174d" stroke-width="0.8"/>
+                                <!-- Golden Pedestal Base -->
+                                <rect x="-42" y="10" width="84" height="7" rx="3.5" fill="url(#goldBronze)"/>
+                            </g>
+                        </g>
+
+                        <!-- WOODEN ALTAR TABLE -->
+                        <g transform="translate(0, 173)">
+                            <!-- Altar Top Surface -->
+                            <rect x="22" y="0" width="316" height="11" rx="3" fill="#92400e" stroke="#fbbf24" stroke-width="0.9"/>
+                            <!-- Carved Altar Apron & Body -->
+                            <rect x="34" y="11" width="292" height="68" fill="url(#woodAltar)" stroke="#b45309" stroke-width="1"/>
+                            <!-- Decorative Gold Frame on Altar Front -->
+                            <rect x="52" y="20" width="256" height="48" rx="4" fill="none" stroke="#f59e0b" stroke-width="1" opacity="0.55"/>
+                            <circle cx="180" cy="44" r="14" fill="none" stroke="#fbbf24" stroke-width="1" opacity="0.6"/>
+                            <circle cx="180" cy="44" r="6" fill="#f59e0b" opacity="0.35"/>
+
+                            <!-- ALTAR OFFERINGS ON TOP OF TABLE -->
+                            <!-- Left Red Candle -->
+                            <g transform="translate(72, -26)">
+                                <rect x="-5" y="6" width="10" height="20" rx="1.5" fill="#dc2626" stroke="#fca5a5" stroke-width="0.6"/>
+                                <rect x="-7" y="24" width="14" height="3" rx="1" fill="url(#goldBronze)"/>
+                                <ellipse cx="0" cy="1" rx="3.2" ry="6" fill="#fde047" class="candle-flame"/>
+                                <ellipse cx="0" cy="2" rx="1.5" ry="3" fill="#ffffff" class="candle-flame"/>
+                            </g>
+
+                            <!-- Right Red Candle -->
+                            <g transform="translate(288, -26)">
+                                <rect x="-5" y="6" width="10" height="20" rx="1.5" fill="#dc2626" stroke="#fca5a5" stroke-width="0.6"/>
+                                <rect x="-7" y="24" width="14" height="3" rx="1" fill="url(#goldBronze)"/>
+                                <ellipse cx="0" cy="1" rx="3.2" ry="6" fill="#fde047" class="candle-flame" style="animation-delay: 0.7s;"/>
+                                <ellipse cx="0" cy="2" rx="1.5" ry="3" fill="#ffffff" class="candle-flame" style="animation-delay: 0.7s;"/>
+                            </g>
+
+                            <!-- Left Lotus Flower Offering -->
+                            <g transform="translate(115, -8)">
+                                <path d="M-12 6 C-14 -4, -4 -6, 0 2 C4 -6, 14 -4, 12 6 Z" fill="#f472b6"/>
+                                <ellipse cx="0" cy="7" rx="11" ry="2.5" fill="url(#goldBronze)"/>
+                            </g>
+
+                            <!-- Right Fruit / Pure Water Offering -->
+                            <g transform="translate(245, -8)">
+                                <circle cx="-4" cy="2" r="4.5" fill="#fb923c"/>
+                                <circle cx="4" cy="2" r="4.5" fill="#facc15"/>
+                                <circle cx="0" cy="-2" r="4.5" fill="#f87171"/>
+                                <ellipse cx="0" cy="7" rx="12" ry="2.5" fill="url(#goldBronze)"/>
+                            </g>
+
+                            <!-- Center Golden Incense Burner (Hiolo) + Rising Smoke -->
+                            <g transform="translate(180, -18)">
+                                <!-- Incense Sticks -->
+                                <line x1="-4" y1="4" x2="-6" y2="-10" stroke="#991b1b" stroke-width="1.3"/>
+                                <line x1="0" y1="4" x2="0" y2="-12" stroke="#991b1b" stroke-width="1.3"/>
+                                <line x1="4" y1="4" x2="6" y2="-10" stroke="#991b1b" stroke-width="1.3"/>
+                                <!-- Glowing Incense Tips -->
+                                <circle cx="-6" cy="-10" r="1.3" fill="#fb923c"/>
+                                <circle cx="0" cy="-12" r="1.4" fill="#fde047"/>
+                                <circle cx="6" cy="-10" r="1.3" fill="#fb923c"/>
+
+                                <!-- Animated Smoke Paths -->
+                                <path d="M-3 -13 Q-9 -25 -2 -36 T-5 -58" fill="none" stroke="#fef3c7" stroke-width="1.6" stroke-linecap="round" class="smoke-strand-1"/>
+                                <path d="M3 -13 Q10 -27 2 -39 T6 -62" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round" class="smoke-strand-2"/>
+
+                                <!-- Hiolo Bowl -->
+                                <path d="M-18 4 L18 4 L14 16 C10 19, -10 19, -14 16 Z" fill="url(#goldBronze)" stroke="#fef08a" stroke-width="0.8"/>
+                                <!-- Hiolo Handles -->
+                                <path d="M-18 6 C-23 6, -23 13, -16 13" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+                                <path d="M18 6 C23 6, 23 13, 16 13" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- LOWER AREA: DHARMA HALL FLOOR & 12 DEVOTEE MEDITATION CUSHIONS -->
+            <section class="relative z-20 flex-grow flex flex-col justify-between px-4 pb-5 pt-1">
+                <!-- Temple Carpet / Floor Perspective Backdrop -->
+                <div class="absolute inset-x-3 top-0 bottom-3 rounded-2xl bg-gradient-to-b from-[#2b0908]/90 via-[#1f0606]/95 to-[#120303]/95 border border-amber-500/20 shadow-inner pointer-events-none"></div>
+
+                <!-- 3 Rows x 4 Columns = 12 Cushion Slots Facing Altar -->
+                <div id="cushions-grid" class="relative z-10 grid grid-cols-4 gap-x-2 gap-y-3 pt-2 px-1 my-auto">
+                    <!-- Rendered dynamically via JavaScript -->
+                </div>
+
+                <!-- Gentle Bottom Dharma Mantra Ticker / Safe Zone Note -->
+                <div class="relative z-10 mt-2 text-center">
+                    <p class="font-serif-soft italic text-[11px] text-amber-200/75 tracking-wide">
+                        "Ketik nama & doa di kolom komentar untuk duduk berdoa bersama"
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- RIGHT SIDE: INTERACTIVE CONTROL PANEL (HIDEABLE FOR OBS/LIVE STUDIO) -->
+    <aside class="control-panel w-full max-w-md bg-[#1d0b0b]/95 border border-amber-500/25 rounded-3xl p-5 shadow-2xl text-amber-50 flex flex-col gap-4 max-h-[94vh] overflow-y-auto">
+        
+        <!-- Panel Header -->
+        <div class="flex items-center justify-between border-b border-amber-500/20 pb-3.5">
+            <div class="flex items-center gap-2.5">
+                <div class="p-2 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-base text-amber-100">Kontrol Altar Live</h2>
+                    <p class="text-xs text-amber-200/65">Simulasi & Pengaturan TikTok LIVE</p>
+                </div>
+            </div>
+            <button id="btn-clean-mode" title="Sembunyikan panel untuk OBS / TikTok LIVE Studio"
+                class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                <span>Mode Overlay</span>
+            </button>
+        </div>
+
+        <!-- 1. Manual Add Devotee / Moderator Input -->
+        <form id="add-devotee-form" class="bg-black/30 p-3.5 rounded-2xl border border-amber-500/15 space-y-3">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Tambah Umat / Komentar</span>
+                <span class="text-[11px] text-amber-200/60">Otomatis rotasi jika penuh</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2.5">
+                <input type="text" id="input-devotee-name" required maxlength="18" placeholder="Nama Viewer (misal: Mei Ling / Budi)"
+                    class="w-full px-3.5 py-2 rounded-xl bg-[#140606] border border-amber-500/30 text-sm text-amber-50 placeholder:text-amber-200/35 focus:outline-none focus:border-amber-400">
+                
+                <input type="text" id="input-devotee-prayer" maxlength="42" placeholder="Doa / Ucapan (misal: Namo Guan Shi Yin Pu Sa)"
+                    class="w-full px-3.5 py-2 rounded-xl bg-[#140606] border border-amber-500/30 text-sm text-amber-50 placeholder:text-amber-200/35 focus:outline-none focus:border-amber-400">
+            </div>
+
+            <button type="submit"
+                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-amber-950 font-bold text-sm shadow-md shadow-amber-900/40 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                <i data-lucide="user-plus" class="w-4 h-4"></i>
+                <span>Persilakan Duduk di Altar</span>
+            </button>
+        </form>
+
+        <!-- 2. TikTok LIVE Simulation Controls -->
+        <div class="bg-black/30 p-3.5 rounded-2xl border border-amber-500/15 space-y-2.5">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-amber-300">Simulasi Komentar TikTok LIVE</span>
+            
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="btn-sim-once"
+                    class="py-2 px-3 rounded-xl bg-red-900/50 hover:bg-red-800/60 border border-red-400/30 text-amber-100 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                    <i data-lucide="message-circle-heart" class="w-4 h-4 text-amber-300"></i>
+                    <span>+1 Viewer Masuk</span>
+                </button>
+
+                <button type="button" id="btn-sim-auto"
+                    class="py-2 px-3 rounded-xl bg-emerald-950/60 hover:bg-emerald-900/70 border border-emerald-500/35 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                    <span id="auto-sim-label">Auto-Simulasi: OFF</span>
+                </button>
+            </div>
+
+            <!-- Quick Prayer Trigger for Already Seated Devotees -->
+            <button type="button" id="btn-sim-prayer"
+                class="w-full py-2 px-3 rounded-xl bg-amber-950/60 hover:bg-amber-900/60 border border-amber-500/25 text-amber-200 text-xs font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>Kirim Doa Acak ke Umat yang Duduk</span>
+            </button>
+        </div>
+
+        <!-- 3. Altar Theme & Audio Settings -->
+        <div class="bg-black/30 p-3.5 rounded-2xl border border-amber-500/15 space-y-3">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-amber-300">Judul Ibadah & Suara</span>
+            
+            <div class="space-y-2">
+                <div>
+                    <label class="block text-[11px] text-amber-200/70 mb-1">Sub-judul Acara</label>
+                    <input type="text" id="edit-subtitle" value="Doa Bersama & Pelimpahan Jasa"
+                        class="w-full px-3 py-1.5 rounded-lg bg-[#140606] border border-amber-500/25 text-xs text-amber-100 focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-amber-200/70 mb-1">Judul Utama Altar</label>
+                    <input type="text" id="edit-title" value="Namo Avalokitesvara Bodhisattva"
+                        class="w-full px-3 py-1.5 rounded-lg bg-[#140606] border border-amber-500/25 text-xs text-amber-100 focus:outline-none focus:border-amber-400">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-1">
+                <button type="button" id="btn-toggle-chime"
+                    class="px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="bell" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span id="chime-status-label">Suara Genta: ON</span>
+                </button>
+
+                <button type="button" id="btn-reset-all"
+                    class="px-3 py-1.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 border border-rose-500/30 text-rose-200 text-xs font-medium flex items-center gap-1.5 cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>Kosongkan Kursi</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4. Seated Devotees Management List -->
+        <div class="bg-black/30 p-3.5 rounded-2xl border border-amber-500/15 space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">Daftar Umat di Bantalan</span>
+                <span class="text-[11px] text-amber-200/50">Klik × untuk hapus</span>
+            </div>
+            <div id="devotee-list-chips" class="flex flex-wrap gap-1.5 min-h-[32px]">
+                <span class="text-xs text-amber-200/40 italic">Belum ada umat duduk...</span>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Application Script -->
+    <script>
+        lucide.createIcons();
+
+        // Configuration
+        const TOTAL_SEATS = 12;
+        let seats = Array(TOTAL_SEATS).fill(null);
+        let arrivalCounter = 0;
+        let chimeEnabled = true;
+        let autoSimInterval = null;
+
+        // Robe Color Palettes for Devotees (Calm, respectful Dharma tones)
+        const ROBE_THEMES = [
+            { robe: '#92400e', trim: '#fde68a', cushion: '#7f1d1d' }, // Earthy Brown / Haiqing
+            { robe: '#334155', trim: '#e2e8f0', cushion: '#78350f' }, // Slate Grey Robe
+            { robe: '#7c2d12', trim: '#fed7aa', cushion: '#581c87' }, // Warm Terracotta
+            { robe: '#1e3a8a', trim: '#dbeafe', cushion: '#7f1d1d' }, // Deep Navy
+            { robe: '#3f6212', trim: '#ecfccb', cushion: '#78350f' }, // Olive Sage
+            { robe: '#5b21b6', trim: '#ede9fe', cushion: '#7f1d1d' }  // Muted Plum
+        ];
+
+        // Sample TikTok LIVE Viewers & Prayers for Simulation
+        const SAMPLE_VIEWERS = [
+            { name: 'Mei Ling', prayer: 'Namo Guan Shi Yin Pu Sa 🙏' },
+            { name: 'Budi Santoso', prayer: 'Mohon kesehatan untuk orang tua' },
+            { name: 'Siska Wijaya', prayer: 'Sadhu Sadhu Sadhu' },
+            { name: 'Hendra_88', prayer: 'Semoga semua makhluk berbahagia' },
+            { name: 'Lina Tan', prayer: 'Namo Avalokitesvara Bodhisattva' },
+            { name: 'Kevin Pratama', prayer: 'Mohon kelancaran usaha & batin tenang' },
+            { name: 'Dewi Kusuma', prayer: 'Pelimpahan jasa untuk leluhur' },
+            { name: 'Rina Chen', prayer: 'Om Mani Padme Hum' },
+            { name: 'Andi Saputra', prayer: 'Hadir ikut berdoa bersama' },
+            { name: 'Yanti Lim', prayer: 'Semoga dunia damai & tenteram' },
+            { name: 'Felicia_Ong', prayer: 'Namo Guan Shi Yin Pu Sa' },
+            { name: 'DharmaPutra', prayer: 'Sadhu, terima kasih bimbingannya' },
+            { name: 'Clara_W', prayer: 'Mohon kesembuhan untuk keluarga' },
+            { name: 'Susanto99', prayer: 'Amituofo 🙏' }
+        ];
+
+        // DOM Elements
+        const cushionsGrid = document.getElementById('cushions-grid');
+        const seatedCountEl = document.getElementById('seated-count');
+        const devoteeListChips = document.getElementById('devotee-list-chips');
+        const addForm = document.getElementById('add-devotee-form');
+        const inputName = document.getElementById('input-devotee-name');
+        const inputPrayer = document.getElementById('input-devotee-prayer');
+        const displayTitle = document.getElementById('display-title');
+        const displaySubtitle = document.getElementById('display-subtitle');
+
+        // Soft Singing Bowl / Temple Chime via Web Audio API (No external files needed)
+        function playTempleChime() {
+            if (!chimeEnabled) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                // Fundamental & harmonic frequencies of a soft meditation bell
+                const freqs = [528, 1056, 1584];
+                freqs.forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+
+                    const peakGain = idx === 0 ? 0.08 : 0.025 / idx;
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 2.5);
+                });
+            } catch (e) {
+                // Ignore audio autoplay block if user hasn't interacted yet
+            }
+        }
+
+        // Escape HTML helper
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        // Seat or Update a Devotee
+        function seatDevotee(name, prayer = '') {
+            const cleanName = name.trim();
+            if (!cleanName) return;
+            const cleanPrayer = prayer.trim();
+
+            arrivalCounter++;
+
+            // Check if viewer is already seated (update prayer & highlight)
+            const existingIdx = seats.findIndex(s => s && s.name.toLowerCase() === cleanName.toLowerCase());
+            if (existingIdx !== -1) {
+                seats[existingIdx].prayer = cleanPrayer || 'Namo Guan Shi Yin Pu Sa 🙏';
+                seats[existingIdx].prayerId = Date.now();
+                seats[existingIdx].order = arrivalCounter;
+                playTempleChime();
+                renderSeats();
+                return;
+            }
+
+            // Find first empty seat
+            let targetIndex = seats.findIndex(s => s === null);
+
+            // If all 12 seats are occupied, replace the oldest seated devotee
+            if (targetIndex === -1) {
+                let oldestOrder = Infinity;
+                seats.forEach((s, idx) => {
+                    if (s && s.order < oldestOrder) {
+                        oldestOrder = s.order;
+                        targetIndex = idx;
+                    }
+                });
+            }
+
+            const theme = ROBE_THEMES[arrivalCounter % ROBE_THEMES.length];
+
+            seats[targetIndex] = {
+                id: 'dev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+                name: cleanName,
+                prayer: cleanPrayer,
+                prayerId: cleanPrayer ? Date.now() : null,
+                order: arrivalCounter,
+                isNew: true,
+                theme
+            };
+
+            playTempleChime();
+            renderSeats();
+
+            // Clear 'isNew' flag after entrance animation finishes
+            setTimeout(() => {
+                if (seats[targetIndex]) {
+                    seats[targetIndex].isNew = false;
+                }
+            }, 950);
+        }
+
+        // Remove Devotee from a specific seat
+        window.removeDevotee = function(index) {
+            if (seats[index]) {
+                seats[index] = null;
+                renderSeats();
+            }
+        };
+
+        // Render 12 Cushions & Seated Devotees
+        function renderSeats() {
+            cushionsGrid.innerHTML = '';
+            let activeCount = 0;
+
+            seats.forEach((person, idx) => {
+                const slot = document.createElement('div');
+                slot.className = 'relative flex flex-col items-center justify-end h-[88px] sm:h-[96px]';
+
+                if (!person) {
+                    // Empty Meditation Cushion Facing Altar
+                    slot.innerHTML = `
+                        <div class="w-12 h-4 rounded-[100%] bg-gradient-to-b from-amber-900/55 to-red-950/80 border border-amber-500/25 shadow-inner flex items-center justify-center opacity-70">
+                            <div class="w-7 h-1.5 rounded-full border border-amber-400/20"></div>
+                        </div>
+                        <span class="mt-1 text-[9px] text-amber-200/30 font-medium">Kursi ${idx + 1}</span>
+                    `;
+                } else {
+                    activeCount++;
+                    const animClass = person.isNew ? 'devotee-enter' : '';
+                    const prayerHTML = person.prayer ? `
+                        <div key="${person.prayerId}" class="prayer-bubble-anim absolute -top-9 left-1/2 z-30 w-max max-w-[130px] bg-amber-50/95 text-amber-950 px-2 py-1 rounded-lg shadow-lg border border-amber-300 text-[9px] font-semibold leading-tight text-center pointer-events-none">
+                            ${escapeHTML(person.prayer)}
+                            <div class="w-1.5 h-1.5 bg-amber-50 rotate-45 mx-auto -mb-1.5 mt-0.5 border-r border-b border-amber-300"></div>
+                        </div>
+                    ` : '';
+
+                    slot.innerHTML = `
+                        <div class="relative flex flex-col items-center w-full ${animClass}">
+                            ${prayerHTML}
+
+                            <!-- Seated Devotee SVG (Back/Three-Quarter View Facing Altar with Palms Joined / Anjali Mudra) -->
+                            <div class="devotee-seated relative">
+                                <svg viewBox="0 0 64 58" class="w-12 h-11 overflow-visible drop-shadow-[0_3px_4px_rgba(0,0,0,0.65)]">
+                                    <!-- Meditation Cushion -->
+                                    <ellipse cx="32" cy="51" rx="22" ry="6" fill="${person.theme.cushion}" stroke="#f59e0b" stroke-width="0.9"/>
+                                    <!-- Crossed Legs -->
+                                    <path d="M14 48 C14 41, 50 41, 50 48 C42 52, 22 52, 14 48 Z" fill="${person.theme.robe}" stroke="${person.theme.trim}" stroke-width="0.7"/>
+                                    <!-- Seated Torso / Dharma Robe -->
+                                    <path d="M20 44 C20 29, 24 23, 32 23 C40 23, 44 29, 44 44 Z" fill="${person.theme.robe}" stroke="${person.theme.trim}" stroke-width="0.8"/>
+                                    <!-- Collar Trim -->
+                                    <path d="M27 24 L32 31 L37 24" fill="none" stroke="${person.theme.trim}" stroke-width="1.1"/>
+                                    <!-- Head (Facing Altar) -->
+                                    <circle cx="32" cy="14" r="8.5" fill="#1e1b18" stroke="#d97706" stroke-width="0.6"/>
+                                    <!-- Subtle Warm Rim Light on Head -->
+                                    <path d="M25 11 A8 8 0 0 1 39 11" fill="none" stroke="#fde68a" stroke-width="0.9" opacity="0.75"/>
+                                    <!-- Soft Golden Candlelight Dot Next to Devotee -->
+                                    <circle cx="52" cy="46" r="2.2" fill="#fde047" class="candle-flame"/>
+                                </svg>
+                            </div>
+
+                            <!-- Devotee Nameplate -->
+                            <div class=" -mt-0.5 max-w-[95%] px-2 py-0.5 rounded-md bg-amber-950/90 border border-amber-400/45 shadow-md text-center">
+                                <p class="text-[10px] font-semibold text-amber-100 truncate leading-tight">
+                                    ${escapeHTML(person.name)}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                cushionsGrid.appendChild(slot);
+            });
+
+            seatedCountEl.textContent = activeCount;
+            renderChipsList();
+        }
+
+        // Render Control Panel Seated Chips
+        function renderChipsList() {
+            const occupied = seats
+                .map((s, index) => s ? { ...s, seatIndex: index } : null)
+                .filter(Boolean);
+
+            if (occupied.length === 0) {
+                devoteeListChips.innerHTML = `<span class="text-xs text-amber-200/40 italic">Belum ada umat duduk...</span>`;
+                return;
+            }
+
+            devoteeListChips.innerHTML = occupied.map(item => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-950/80 border border-amber-500/30 text-xs text-amber-100">
+                    <span class="text-amber-400 font-mono text-[10px]">#${item.seatIndex + 1}</span>
+                    <span>${escapeHTML(item.name)}</span>
+                    <button type="button" onclick="removeDevotee(${item.seatIndex})" class="text-amber-300/70 hover:text-rose-400 font-bold ml-0.5 cursor-pointer">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        // Form Submit Handler
+        addForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            seatDevotee(inputName.value, inputPrayer.value);
+            inputName.value = '';
+            inputPrayer.value = '';
+            inputName.focus();
+        });
+
+        // Simulate 1 Random TikTok Viewer Joining / Commenting
+        function triggerRandomViewer() {
+            const sample = SAMPLE_VIEWERS[Math.floor(Math.random() * SAMPLE_VIEWERS.length)];
+            seatDevotee(sample.name, sample.prayer);
+        }
+
+        document.getElementById('btn-sim-once').addEventListener('click', triggerRandomViewer);
+
+        // Toggle Auto Simulation
+        const btnSimAuto = document.getElementById('btn-sim-auto');
+        const autoSimLabel = document.getElementById('auto-sim-label');
+
+        btnSimAuto.addEventListener('click', () => {
+            if (autoSimInterval) {
+                clearInterval(autoSimInterval);
+                autoSimInterval = null;
+                autoSimLabel.textContent = 'Auto-Simulasi: OFF';
+                btnSimAuto.classList.remove('bg-emerald-700', 'text-white');
+            } else {
+                triggerRandomViewer();
+                autoSimInterval = setInterval(triggerRandomViewer, 3500);
+                autoSimLabel.textContent = 'Auto-Simulasi: ON';
+                btnSimAuto.classList.add('bg-emerald-700', 'text-white');
+            }
+        });
+
+        // Send Random Prayer Bubble to an Already Seated Devotee
+        document.getElementById('btn-sim-prayer').addEventListener('click', () => {
+            const occupiedIndices = seats.map((s, i) => s ? i : -1).filter(i => i !== -1);
+            if (occupiedIndices.length === 0) {
+                triggerRandomViewer();
+                return;
+            }
+            const randIdx = occupiedIndices[Math.floor(Math.random() * occupiedIndices.length)];
+            const sample = SAMPLE_VIEWERS[Math.floor(Math.random() * SAMPLE_VIEWERS.length)];
+            seats[randIdx].prayer = sample.prayer;
+            seats[randIdx].prayerId = Date.now();
+            playTempleChime();
+            renderSeats();
+        });
+
+        // Live Edit Altar Titles
+        document.getElementById('edit-title').addEventListener('input', (e) => {
+            displayTitle.textContent = e.target.value || 'Namo Avalokitesvara Bodhisattva';
+        });
+
+        document.getElementById('edit-subtitle').addEventListener('input', (e) => {
+            displaySubtitle.textContent = e.target.value || 'Doa Bersama & Pelimpahan Jasa';
+        });
+
+        // Toggle Temple Chime Sound
+        const btnToggleChime = document.getElementById('btn-toggle-chime');
+        const chimeStatusLabel = document.getElementById('chime-status-label');
+        btnToggleChime.addEventListener('click', () => {
+            chimeEnabled = !chimeEnabled;
+            chimeStatusLabel.textContent = `Suara Genta: ${chimeEnabled ? 'ON' : 'OFF'}`;
+            if (chimeEnabled) playTempleChime();
+        });
+
+        // Reset All Cushions
+        document.getElementById('btn-reset-all').addEventListener('click', () => {
+            seats = Array(TOTAL_SEATS).fill(null);
+            renderSeats();
+        });
+
+        // Clean Mode Toggle (For OBS / TikTok LIVE Studio Browser Source)
+        const btnCleanMode = document.getElementById('btn-clean-mode');
+        const btnExitClean = document.getElementById('btn-exit-clean');
+
+        btnCleanMode.addEventListener('click', () => {
+            document.body.classList.add('clean-mode');
+            btnExitClean.classList.remove('hidden');
+            btnExitClean.classList.add('flex');
+        });
+
+        btnExitClean.addEventListener('click', () => {
+            document.body.classList.remove('clean-mode');
+            btnExitClean.classList.add('hidden');
+            btnExitClean.classList.remove('flex');
+        });
+
+        // Optional: Expose global helper for TikFinity / WebSocket bridge
+        // Example usage from external script: window.onTikTokComment("Mei Ling", "Namo Guan Shi Yin Pu Sa")
+        window.onTikTokComment = function(nickname, commentText) {
+            seatDevotee(nickname, commentText);
+        };
+
+        // Initial Render with 3 Sample Seated Devotees so the altar looks alive immediately
+        renderSeats();
+        setTimeout(() => seatDevotee('Mei Ling', 'Namo Guan Shi Yin Pu Sa 🙏'), 300);
+        setTimeout(() => seatDevotee('Budi Santoso', 'Semoga semua makhluk berbahagia'), 850);
+    </script>
+</body>
+</html>
